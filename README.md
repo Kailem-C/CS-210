@@ -18,7 +18,7 @@ I could also improve error handling for input and output file issues. The curren
 #Challenges and Resources
 
 One of the most challenging parts of the project was understanding how to combine file input and output with a map and a class. The program needed to read every grocery item from the input file, determine whether the item had already been encountered, increase its frequency, and then use the accumulated data throughout the rest of the program.
-I worked through these challenges by breaking the project into smaller steps and testing each part individually. I used zyBooks course material, Visual Studio's compiler and debugging tools, course resources, and ChatGPT for explanations, debugging support, and reviewing the program's organization. These resources helped me better understand how the different parts of the application worked together.
+I worked through these challenges by breaking the project into smaller steps and testing each part individually. I used zyBooks and other course materials to review the concepts, along with Visual Studio's compiler and debugging tools to work through errors. These resources helped me better understand how the different parts of the application worked together.
 
 #Transferable Skills
 
