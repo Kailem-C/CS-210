@@ -5,29 +5,34 @@
 using namespace std;
 
 // Reads grocery items from the input file and counts each item.
-void GroceryTracker::loadData(string t_fileName) {
+bool GroceryTracker::loadData(string t_fileName) {
     ifstream inputFile(t_fileName);
     string item;
 
     if (!inputFile.is_open()) {
-        cout << "Error: Could not open input file." << endl;
-        return;
+        cerr << "Error: Could not open input file." << endl;
+        return false;
     }
 
     while (inputFile >> item) {
         m_itemFrequencies[item]++;
     }
 
+    if (inputFile.bad() || !inputFile.eof()) {
+        cerr << "Error: Could not read input file." << endl;
+        return false;
+    }
     inputFile.close();
+    return true;
 }
 
 // Creates the required frequency.dat backup file.
-void GroceryTracker::createBackupFile(string t_fileName) {
+bool GroceryTracker::createBackupFile(string t_fileName) {
     ofstream outputFile(t_fileName);
 
     if (!outputFile.is_open()) {
-        cout << "Error: Could not create backup file." << endl;
-        return;
+        cerr << "Error: Could not create backup file." << endl;
+        return false;
     }
 
     for (const auto& item : m_itemFrequencies) {
@@ -35,6 +40,11 @@ void GroceryTracker::createBackupFile(string t_fileName) {
     }
 
     outputFile.close();
+    if (!outputFile) {
+        cerr << "Error: Could not write backup file." << endl;
+        return false;
+    }
+    return true;
 }
 
 // Returns the frequency of one grocery item.

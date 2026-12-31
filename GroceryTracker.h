@@ -6,8 +6,8 @@ using namespace std;
 
 class GroceryTracker {
 public:
-    void loadData(string t_fileName);
-    void createBackupFile(string t_fileName);
+    bool loadData(string t_fileName);
+    bool createBackupFile(string t_fileName);
     int getItemFrequency(string t_item);
     void printAllFrequencies();
     void printHistogram();
