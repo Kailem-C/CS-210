@@ -1,5 +1,5 @@
 #include <iostream>
-#include <limits>
+#include <sstream>
 #include <string>
 #include "GroceryTracker.h"
 
@@ -9,10 +9,14 @@ int main() {
     GroceryTracker tracker;
 
     // Load the grocery data when the program starts.
-    tracker.loadData("CS210_Project_Three_Input_File.txt");
+    if (!tracker.loadData("CS210_Project_Three_Input_File.txt")) {
+        return 1;
+    }
 
     // Automatically create the required backup file.
-    tracker.createBackupFile("frequency.dat");
+    if (!tracker.createBackupFile("frequency.dat")) {
+        return 1;
+    }
 
     int menuChoice = 0;
 
@@ -27,16 +31,15 @@ int main() {
         cout << "4. Exit" << endl;
         cout << "Enter your choice: ";
 
-        cin >> menuChoice;
-
-        // Check for non-numeric input.
-        if (cin.fail()) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
+        string menuLine;
+        if (!getline(cin, menuLine)) {
+            return 0;
+        }
+        istringstream menuInput(menuLine);
+        char extra;
+        if (!(menuInput >> menuChoice) || (menuInput >> extra)) {
             cout << "Invalid input. Please enter a number from 1 to 4."
                 << endl;
-
             continue;
         }
 
@@ -44,7 +47,15 @@ int main() {
             string itemName;
 
             cout << "Enter the item you wish to search for: ";
-            cin >> itemName;
+            string itemLine;
+            if (!getline(cin, itemLine)) {
+                return 0;
+            }
+            istringstream itemInput(itemLine);
+            if (!(itemInput >> itemName) || (itemInput >> extra)) {
+                cout << "Invalid item. Enter one item name." << endl;
+                continue;
+            }
 
             int frequency = tracker.getItemFrequency(itemName);
 
